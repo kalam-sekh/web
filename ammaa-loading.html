@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta http-equiv="refresh" content="2;url=https://ammaa.in/">
+    <title>Opening Ammaa Store</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            background: #fff;
+            color: #30343a;
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+        }
+        main { width: min(100%, 520px); padding: 40px 24px; }
+        .logo { display: block; width: min(100%, 360px); height: auto; margin: 0 auto 24px; }
+        .product { margin: 0 0 24px; font-size: 16px; }
+        .status { margin: 0; color: #777; font-size: 14px; }
+        .loader {
+            width: 96px;
+            height: 2px;
+            margin: 18px auto 28px;
+            overflow: hidden;
+            background: #eee;
+        }
+        .loader::after {
+            content: "";
+            display: block;
+            width: 40%;
+            height: 100%;
+            background: #f85a60;
+            animation: slide 1s ease-in-out infinite alternate;
+        }
+        .fallback { color: #d84d54; }
+        footer { position: absolute; bottom: 24px; left: 16px; right: 16px; color: #999; font-size: 12px; }
+        @keyframes slide { to { transform: translateX(145%); } }
+        @media (prefers-reduced-motion: reduce) { .loader::after { animation: none; } }
+    </style>
+</head>
+<body>
+    <main>
+        <img class="logo" src="assets/ammaa-logo.png" alt="Ammaa" width="2170" height="725">
+        <p class="product">A product of AK International</p>
+        <p class="status" role="status">Opening Ammaa Store…</p>
+        <div class="loader" aria-hidden="true"></div>
+        <p class="status">If the page does not open, <a class="fallback" href="https://ammaa.in/">continue to Ammaa Store</a>.</p>
+    </main>
+    <footer>© <span id="year">2026</span> AK International. All rights reserved.</footer>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+        setTimeout(() => { window.location.replace('https://ammaa.in/'); }, 1500);
+    </script>
+</body>
+</html>
